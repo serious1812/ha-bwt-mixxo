@@ -1,0 +1,160 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "BWT Mixxo",
+        "data": {
+          "address": "Bluetooth-Adresse"
+        }
+      },
+      "confirm": {
+        "title": "BWT Mixxo",
+        "description": "Lokale Bluetooth-Integration hinzufügen? Die Verbrauchszähler können optional automatisch erstellt werden.",
+        "data": {
+          "usage_enabled": "Integrierte Verbrauchszähler aktivieren"
+        }
+      }
+    },
+    "error": {
+      "not_found": "Kein aktiver Bluetooth-Proxy erreicht das Gerät.",
+      "invalid_address": "Bitte eine Bluetooth-MAC-Adresse im Format AA:BB:CC:DD:EE:FF eingeben."
+    },
+    "abort": {
+      "already_configured": "Bereits eingerichtet."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery": {
+        "name": "Akku Fernbedienung"
+      },
+      "voltage": {
+        "name": "Akkuspannung Fernbedienung"
+      },
+      "capacity": {
+        "name": "Filterkapazität"
+      },
+      "remaining": {
+        "name": "Restkapazität"
+      },
+      "remaining_pct": {
+        "name": "Restkapazität Prozent"
+      },
+      "days": {
+        "name": "Verbleibende Filtertage"
+      },
+      "expiry": {
+        "name": "Filterablaufdatum"
+      },
+      "flow1": {
+        "name": "Gefiltertes Wasser gesamt"
+      },
+      "flow2": {
+        "name": "Wasserverbrauch gesamt"
+      },
+      "rssi": {
+        "name": "WLAN Signalstärke"
+      },
+      "firmware": {
+        "name": "Firmware"
+      },
+      "remote_firmware": {
+        "name": "Firmware Fernbedienung"
+      },
+      "hardware": {
+        "name": "Hardwareversion"
+      },
+      "status": {
+        "name": "Gerätestatuscode"
+      },
+      "unfiltered": {
+        "name": "Ungefiltertes Wasser gesamt"
+      },
+      "filtered_share": {
+        "name": "Filterwasseranteil gesamt"
+      },
+      "ble_rssi": {
+        "name": "Bluetooth Signalstärke"
+      },
+      "last_success": {
+        "name": "Letzte erfolgreiche Abfrage"
+      },
+      "product_code": {
+        "name": "Produktcode"
+      },
+      "expiry_days": {
+        "name": "Tage bis Filterablauf"
+      },
+      "active_states": {
+        "name": "Aktive Gerätestatuscodes"
+      },
+      "read_errors": {
+        "name": "Fehlgeschlagene Lesezugriffe"
+      },
+      "usage_filtered_day": {
+        "name": "Gefiltertes Wasser heute"
+      },
+      "usage_filtered_month": {
+        "name": "Gefiltertes Wasser diesen Monat"
+      },
+      "usage_filtered_year": {
+        "name": "Gefiltertes Wasser dieses Jahr"
+      },
+      "usage_unfiltered_day": {
+        "name": "Ungefiltertes Wasser heute"
+      },
+      "usage_unfiltered_month": {
+        "name": "Ungefiltertes Wasser diesen Monat"
+      },
+      "usage_unfiltered_year": {
+        "name": "Ungefiltertes Wasser dieses Jahr"
+      },
+      "usage_total_day": {
+        "name": "Wasser gesamt heute"
+      },
+      "usage_total_month": {
+        "name": "Wasser gesamt diesen Monat"
+      },
+      "usage_total_year": {
+        "name": "Wasser gesamt dieses Jahr"
+      },
+      "filter_status": {
+        "name": "Filterstatus",
+        "state": {
+          "ok": "OK",
+          "warning": "Bald wechseln",
+          "replacement_required": "Filterwechsel erforderlich"
+        }
+      }
+    },
+    "binary_sensor": {
+      "stagnation": {
+        "name": "Wasserstagnation"
+      },
+      "battery_warning": {
+        "name": "Akkuwarnung Fernbedienung"
+      },
+      "filter_warning": {
+        "name": "Filterkapazität niedrig"
+      },
+      "expiry_warning": {
+        "name": "Filterablaufwarnung"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "BWT Mixxo – Einstellungen",
+        "description": "Bestehende YAML-Verbrauchszähler werden nicht verändert. Neue integrierte Zähler beginnen mit der ersten Messung nach der Aktivierung.",
+        "data": {
+          "scan_interval": "Abfrageintervall (Sekunden)",
+          "battery_threshold": "Akkuwarnung Fernbedienung (%)",
+          "filter_threshold": "Filterwarnung (%)",
+          "expiry_threshold": "Filterablaufwarnung (Tage)",
+          "usage_enabled": "Integrierte Verbrauchszähler aktivieren"
+        }
+      }
+    }
+  }
+}

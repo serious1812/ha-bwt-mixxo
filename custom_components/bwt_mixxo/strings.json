@@ -1,0 +1,160 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "BWT Mixxo",
+        "data": {
+          "address": "Bluetooth address"
+        }
+      },
+      "confirm": {
+        "title": "BWT Mixxo",
+        "description": "Add the local Bluetooth integration? Optional calendar consumption sensors can be created automatically.",
+        "data": {
+          "usage_enabled": "Enable built-in consumption meters"
+        }
+      }
+    },
+    "error": {
+      "not_found": "No connectable Bluetooth proxy sees the device.",
+      "invalid_address": "Enter a Bluetooth MAC address in the format AA:BB:CC:DD:EE:FF."
+    },
+    "abort": {
+      "already_configured": "Already configured."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery": {
+        "name": "Remote battery"
+      },
+      "voltage": {
+        "name": "Remote battery voltage"
+      },
+      "capacity": {
+        "name": "Filter capacity"
+      },
+      "remaining": {
+        "name": "Filter remaining"
+      },
+      "remaining_pct": {
+        "name": "Filter remaining percent"
+      },
+      "days": {
+        "name": "Filter remaining days"
+      },
+      "expiry": {
+        "name": "Filter expiry"
+      },
+      "flow1": {
+        "name": "Filtered water total"
+      },
+      "flow2": {
+        "name": "Water consumption total"
+      },
+      "rssi": {
+        "name": "WiFi signal"
+      },
+      "firmware": {
+        "name": "Firmware"
+      },
+      "remote_firmware": {
+        "name": "Remote firmware"
+      },
+      "hardware": {
+        "name": "Hardware"
+      },
+      "status": {
+        "name": "Device status code"
+      },
+      "unfiltered": {
+        "name": "Unfiltered water total"
+      },
+      "filtered_share": {
+        "name": "Filtered water share"
+      },
+      "ble_rssi": {
+        "name": "Bluetooth signal"
+      },
+      "last_success": {
+        "name": "Last successful read"
+      },
+      "product_code": {
+        "name": "Product code"
+      },
+      "expiry_days": {
+        "name": "Days until filter expiry"
+      },
+      "active_states": {
+        "name": "Active device status codes"
+      },
+      "read_errors": {
+        "name": "Failed characteristic reads"
+      },
+      "usage_filtered_day": {
+        "name": "Filtered water today"
+      },
+      "usage_filtered_month": {
+        "name": "Filtered water this month"
+      },
+      "usage_filtered_year": {
+        "name": "Filtered water this year"
+      },
+      "usage_unfiltered_day": {
+        "name": "Unfiltered water today"
+      },
+      "usage_unfiltered_month": {
+        "name": "Unfiltered water this month"
+      },
+      "usage_unfiltered_year": {
+        "name": "Unfiltered water this year"
+      },
+      "usage_total_day": {
+        "name": "Total water today"
+      },
+      "usage_total_month": {
+        "name": "Total water this month"
+      },
+      "usage_total_year": {
+        "name": "Total water this year"
+      },
+      "filter_status": {
+        "name": "Filter status",
+        "state": {
+          "ok": "OK",
+          "warning": "Replace soon",
+          "replacement_required": "Replacement required"
+        }
+      }
+    },
+    "binary_sensor": {
+      "stagnation": {
+        "name": "Water stagnation"
+      },
+      "battery_warning": {
+        "name": "Remote battery warning"
+      },
+      "filter_warning": {
+        "name": "Low filter capacity"
+      },
+      "expiry_warning": {
+        "name": "Filter expiry warning"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "BWT Mixxo settings",
+        "description": "Existing YAML utility meters are not changed. New built-in meters start with the first reading after activation.",
+        "data": {
+          "scan_interval": "Polling interval (seconds)",
+          "battery_threshold": "Remote battery warning (%)",
+          "filter_threshold": "Filter warning (%)",
+          "expiry_threshold": "Filter expiry warning (days)",
+          "usage_enabled": "Enable built-in consumption meters"
+        }
+      }
+    }
+  }
+}

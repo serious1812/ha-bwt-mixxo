@@ -1,0 +1,24 @@
+{
+  "domain": "bwt_mixxo",
+  "name": "BWT Mixxo Local",
+  "bluetooth": [
+    {
+      "service_uuid": "7d3f0100-bdde-467c-ac57-8efd2ae9c3b5"
+    }
+  ],
+  "codeowners": [
+    "@serious1812"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "bluetooth"
+  ],
+  "documentation": "https://github.com/serious1812/ha-bwt-mixxo",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/serious1812/ha-bwt-mixxo/issues",
+  "loggers": [
+    "custom_components.bwt_mixxo"
+  ],
+  "version": "1.0.0"
+}
