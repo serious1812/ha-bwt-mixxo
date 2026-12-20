@@ -1,6 +1,7 @@
 {
   "domain": "bwt_mixxo",
   "name": "BWT Mixxo Local",
+  "categories": ["water.water_treatment"],
   "bluetooth": [
     {
       "service_uuid": "7d3f0100-bdde-467c-ac57-8efd2ae9c3b5"
