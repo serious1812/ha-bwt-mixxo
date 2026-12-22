@@ -104,6 +104,4 @@ Zielversion HA 2026.8.3 oder neuer (konservativer Mindestwert; nicht jede HA-Ver
 
 ## HACS und Lizenz
 
-Das Repository ist für [serious1812/ha-bwt-mixxo](https://github.com/serious1812/ha-bwt-mixxo) vorbereitet und steht unter [MIT-Lizenz](LICENSE). Sobald Repository und Release öffentlich verfügbar sind, kann die URL in HACS als benutzerdefiniertes Repository der Kategorie Integration hinzugefügt werden. Die Aufnahme in die offizielle HACS-Liste ist ein separater Schritt.
 
-Es wurde noch nichts öffentlich hochgeladen. Die externe Validierung und der abschließende Praxistest sind vor der Freigabe durchzuführen. Siehe [PUBLISHING.md](PUBLISHING.md). Das Archiv enthält ein generisches, inoffizielles Wassersymbol, keine herstellereigenen Logos.
