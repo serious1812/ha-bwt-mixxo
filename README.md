@@ -1,10 +1,14 @@
-# BWT Mixxo Local — 1.0.0
+# BWT Mixxo Local
 
-[Deutsch](README.de.md) · [Changelog](CHANGELOG.md) · [Test report](TESTING.md) · [Release preparation](PUBLISHING.md)
+[Deutsch](README.de.md) · [Changelog](CHANGELOG.md) · [Test report](TESTING.md)
 
 Unofficial, read-only Home Assistant custom integration for the BWT Mixxo water valve. It uses Bluetooth Low Energy (BLE) and the Home Assistant Bluetooth integration, including active ESPHome Bluetooth proxies. No BWT cloud account, device IP address, port forwarding or internet connection is required for polling. It does not control the valve or change its settings.
 
-**Status:** first public-release candidate, prepared for GitHub/HACS. Versions 0.3.0 and 0.4.0 passed 48-hour hardware tests on one installation, as reported by the project owner. Version 1.0.0 retains that implementation and adds a calculated filter status; its new functionality has passed offline tests and still needs a short real-device acceptance check. Other Mixxo firmware/model variants have not been verified. This is not a BWT product or official integration.
+**Status:** Published and tested on a real BWT Mixxo device.
+Development testing included a 48-hour stability test,
+automatic connection recovery and persistent consumption
+counters. Other hardware and firmware variants have not
+been independently verified.
 
 ## Features
 
@@ -12,8 +16,6 @@ Unofficial, read-only Home Assistant custom integration for the BWT Mixxo water 
 - Lifetime and optional persistent calendar water consumption meters.
 - Filter maintenance status, capacity and forecast; remote-control battery and configurable warning entities.
 - English and German translations, privacy-minimizing diagnostics.
-
-## Installation
 
 ## Installation
 
@@ -36,16 +38,19 @@ add `serious1812/ha-bwt-mixxo` as a custom repository.
 Not all supported Home Assistant versions have been
 independently runtime-tested.
 
-## Upgrade from 0.4.0 or 0.3.0
+## Updates
 
-- Back up Home Assistant and the existing integration folder. Do **not** remove or re-add the integration.
-- Copy the new `custom_components/bwt_mixxo` folder over the existing one and restart Home Assistant.
-- The domain, configuration version, device identifier, all 26 original entity unique-ID keys and all 9 optional calendar-meter unique-ID keys are unchanged. The new filter-status entity is added separately. Existing registered entity IDs and recorder history should remain; manually assigned entity names are retained.
-- Existing 0.4.0 usage-meter settings and stored totals remain unchanged. When upgrading directly from 0.3.0, integrated meters remain **disabled** until enabled. If you already use a `utility_meter` YAML package or HA helpers, leave them in place: they will continue to use their existing sources. Nothing in your YAML or dashboard is modified.
-- If the integrated meters have never been enabled and you prefer them, open the integration's configuration options and enable them. They start at zero on the first successful paired lifetime reading, not at the beginning of the historical day/month/year. Run both in parallel temporarily if desired; replace dashboard references only after validating the new readings. The original meters and their historical values are not imported.
-- Liter sensors suggest one decimal for display only; underlying data retains milliliter precision. Set the display precision manually in entity settings if you previously customized it. This change does not override the formatting of existing Utility Meter helpers or custom dashboard cards.
+Updates are available through the Home Assistant Marketplace
+or HACS.
 
-Rollback: restore the backed-up integration folder and restart. Keep your YAML meters. The same per-entry consumption storage is retained from 0.4.0; rollback does not require deleting it. Do not remove the integration merely to roll back.
+1. Create a Home Assistant backup.
+2. Install the available update.
+3. Restart Home Assistant.
+
+Existing configuration, entities and stored consumption
+counters are retained during normal updates.
+
+Do not remove the integration before updating.
 
 ## Entities
 
@@ -73,7 +78,7 @@ The valve is mains-powered; the battery readings belong to its remote control. W
 
 Warnings use a less-than-or-equal comparison. Expiry warning uses local calendar date rather than the device's remaining-days forecast. Changing options reloads the integration. English and German translation files are included; use Home Assistant's language and entity settings.
 
-## Calculated filter status (new in 1.0.0)
+## Calculated filter status
 
 This entity is separate from the raw BWT status code. It uses the latest `0402` filter reading, independently of configurable binary warnings. Its warning examples follow [the official BWT Mixxo manual, section 4.3](https://www.bwt.com/media/01/cf/6d/1727187824/Manual%20BWT%20MIXXO.pdf#page=8).
 
@@ -84,7 +89,7 @@ This entity is separate from the raw BWT status code. It uses the latest `0402` 
 | `replacement_required` | Exact reported remaining volume is zero (highest priority) |
 | `unavailable` | Poll failed or no sufficiently valid filter data; never substitute zero for missing values |
 
-A rounded percentage of 0% alone or a forecast of zero days does not prove that the exact remaining volume is zero. A known warning or exact zero remains actionable even if another field is missing. Otherwise missing or invalid fields cannot produce OK. Display names and state captions are translated; automation states remain the English keys above. The existing independently configurable warning binary sensors are unchanged.
+A rounded percentage of 0% alone or a forecast of zero days does not prove that the exact remaining volume is zero. A known warning or exact zero remains actionable even if another field is missing. Otherwise missing or invalid fields cannot produce OK. Display names and state captions are translated; automation states remain the English keys above.
 
 The status is a calculated maintenance indicator, not a readout of the physical LED, a decoded manufacturer error code or a drinking-water safety determination. Actual LED behavior at a depleted cartridge has not been tested for this integration. The raw `devState` / `activeStates` remain available; 2000 was observed during normal operation and several user-triggered modes, but its official meaning is not known.
 
@@ -94,7 +99,11 @@ Channel 1 represents filtered water. Channel 2 represents all water; unfiltered 
 
 The nine counters are stored per config entry through Home Assistant Storage, independent of entity IDs or recorder retention. Data is saved when the baseline or period totals change. A repeated reading adds nothing. Missing readings do not add water; counters are unavailable until a valid paired reading and successful storage update. Following an outage, the net positive delta is allocated to the period in which it is next observed. A gap across a period boundary cannot be split retrospectively. If a hardware counter goes backwards or the unfiltered difference decreases, the integration preserves the accumulated period values, skips that ambiguous increment and takes the new sample as baseline. Diagnostics include the number of such discontinuities. A temporary disable/re-enable retains the stored baseline and can include water used meanwhile in the first observed period. Removing the integration explicitly removes its private ledger. Changing the HA timezone may reset the visible calendar buckets.
 
-For the Home Assistant water dashboard, use only the lifetime total OR the filtered plus unfiltered lifetime totals, not all three. The new calendar sensors are for consumption over specific periods; do not sum overlapping time periods or old and new meters.
+For the Home Assistant water dashboard, use only the lifetime
+total OR the filtered plus unfiltered lifetime totals, not all
+three. Calendar sensors provide consumption values for specific
+periods. Do not sum overlapping time periods or combine
+multiple meters recording the same consumption.
 
 ## Troubleshooting
 
@@ -111,4 +120,4 @@ For the Home Assistant water dashboard, use only the lifetime total OR the filte
 - [Sensor classes and display precision](https://developers.home-assistant.io/docs/core/entity/sensor/)
 - [HACS integration requirements](https://www.hacs.xyz/docs/publish/integration/)
 
-No BWT logos or product photographs are redistributed. The included generic water-drop icon is community artwork. BWT and Mixxo are names of their respective owner. Licensed under [MIT](LICENSE). See [release preparation](PUBLISHING.md) for the remaining publication and validation steps.
+No BWT logos or product photographs are redistributed. The included generic water-drop icon is community artwork. BWT and Mixxo are names of their respective owner. Licensed under [MIT](LICENSE).
