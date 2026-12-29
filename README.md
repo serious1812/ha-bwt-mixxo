@@ -15,6 +15,8 @@ Unofficial, read-only Home Assistant custom integration for the BWT Mixxo water 
 
 ## Installation
 
+## Installation
+
 1. Open Settings → Marketplace in Home Assistant.
 2. Search for **BWT Mixxo Local**.
 3. Install the integration.
@@ -25,7 +27,14 @@ Unofficial, read-only Home Assistant custom integration for the BWT Mixxo water 
 Until the integration is listed in the Marketplace catalog,
 add `serious1812/ha-bwt-mixxo` as a custom repository.
 
-Target HA version: 2026.8.3 or later (conservative distribution baseline; every supported HA version has not been independently runtime-tested). A working local active Bluetooth adapter or proxy is required. Once the public repository and release are available, add `https://github.com/serious1812/ha-bwt-mixxo` in HACS as a custom repository, category Integration, install BWT Mixxo Local, and restart HA. Default HACS listing requires a separate review. Until publication, use the manual ZIP installation above.
+## Requirements
+
+- Home Assistant 2026.8.3 or later.
+- A local Bluetooth adapter supporting active connections
+  or an active ESPHome Bluetooth proxy.
+
+Not all supported Home Assistant versions have been
+independently runtime-tested.
 
 ## Upgrade from 0.4.0 or 0.3.0
 
