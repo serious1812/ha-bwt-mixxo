@@ -15,11 +15,15 @@ Unofficial, read-only Home Assistant custom integration for the BWT Mixxo water 
 
 ## Installation
 
-1. Set up Home Assistant Bluetooth. If using a remote proxy, enable active Bluetooth connections; e.g., ESPHome `bluetooth_proxy: { active: true }`. Merely receiving BLE advertisements is insufficient.
-2. Place the proxy close enough to the Mixxo valve. Disconnect the phone BLE scanner or official app if it occupies the connection.
-3. Copy **only** the directory `custom_components/bwt_mixxo` from the ZIP into the Home Assistant `/config/custom_components/` directory.
-4. Restart Home Assistant. Look for BWT Mixxo in Settings → Devices & services → Add integration. Use discovery or enter the valve's actual Bluetooth MAC address (different from its Wi-Fi MAC).
-5. Confirm the integration and choose whether to enable the built-in consumption meters.
+1. Open Settings → Marketplace in Home Assistant.
+2. Search for **BWT Mixxo Local**.
+3. Install the integration.
+4. Restart Home Assistant.
+5. Go to Settings → Devices & services → Add integration.
+6. Search for BWT Mixxo Local and follow the setup instructions.
+
+Until the integration is listed in the Marketplace catalog,
+add `serious1812/ha-bwt-mixxo` as a custom repository.
 
 Target HA version: 2026.8.3 or later (conservative distribution baseline; every supported HA version has not been independently runtime-tested). A working local active Bluetooth adapter or proxy is required. Once the public repository and release are available, add `https://github.com/serious1812/ha-bwt-mixxo` in HACS as a custom repository, category Integration, install BWT Mixxo Local, and restart HA. Default HACS listing requires a separate review. Until publication, use the manual ZIP installation above.
 
