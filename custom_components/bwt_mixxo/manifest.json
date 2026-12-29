@@ -1,11 +1,13 @@
 {
   "domain": "bwt_mixxo",
   "name": "BWT Mixxo Local",
-  "categories": ["water.water_treatment"],
   "bluetooth": [
     {
       "service_uuid": "7d3f0100-bdde-467c-ac57-8efd2ae9c3b5"
     }
+  ],
+  "categories": [
+    "water.water_treatment"
   ],
   "codeowners": [
     "@serious1812"
@@ -21,5 +23,5 @@
   "loggers": [
     "custom_components.bwt_mixxo"
   ],
-  "version": "1.0.0"
+  "version": "1.0.1"
 }
