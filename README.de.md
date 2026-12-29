@@ -1,38 +1,213 @@
-# BWT Mixxo Local — Version 1.0.0
+# BWT Mixxo Local
 
-[English](README.md) · [Änderungen](CHANGELOG.md) · [Testprotokoll](TESTING.md) · [Veröffentlichung](PUBLISHING.md)
+[English](README.md) · [Änderungsprotokoll](CHANGELOG.md) · [Testprotokoll](TESTING.md)
 
-Inoffizielle Home-Assistant-Integration für das BWT Mixxo Ventil. Die Werte werden rein lokal über Bluetooth Low Energy ausgelesen, beispielsweise über einen aktiven ESPHome-Bluetooth-Proxy. Kein Cloud-Konto, keine IP-Adresse des Ventils und keine Portfreigabe notwendig. Das Ventil wird nicht gesteuert oder verändert.
+Inoffizielle Home-Assistant-Integration für das BWT Mixxo Ventil.
 
-**Veröffentlichungskandidat:** 0.3.0 und 0.4.0 haben nach Rückmeldung des Projektinhabers jeweils den 48-Stunden-Praxistest an einem Gerät bestanden. Der neue Filterstatus in 1.0.0 ist automatisiert getestet; der abschließende Test am realen Gerät und die externe GitHub-/HACS-Validierung stehen noch aus.
+Die Integration verwendet Bluetooth Low Energy (BLE) und die
+Bluetooth-Integration von Home Assistant, einschließlich aktiver
+ESPHome-Bluetooth-Proxys.
 
-## Update von 0.4.0 oder 0.3.0 – vorhandene Installation
+Für das Auslesen der Messwerte sind weder ein BWT-Cloud-Konto
+noch die IP-Adresse des Ventils, eine Portfreigabe oder eine
+Internetverbindung erforderlich.
 
-1. Erstelle eine HA-Sicherung. Die Integration **nicht löschen**.
-2. Lade die ZIP-Datei in das HA-Konfigurationsverzeichnis `/config` (z. B. per Samba).
-3. Sichere den vorhandenen Integrationsordner und kopiere nur die neuen Integrationsdateien:
+Das Ventil wird ausschließlich ausgelesen.
+Eine Steuerung oder Änderung der Geräteeinstellungen erfolgt nicht.
 
-```sh
-backup_dir="/config/bwt_mixxo_backup_$(date +%Y%m%d_%H%M%S)"
-mkdir -p "$backup_dir"
-cp -a /config/custom_components/bwt_mixxo "$backup_dir/"
-unzip -o /config/bwt_mixxo_1.0.0.zip 'custom_components/bwt_mixxo/*' -d /config
-ha core check
-```
+**Status:** Veröffentlicht und an einem realen BWT Mixxo Gerät
+getestet. Die Entwicklungstests umfassten einen 48-Stunden-
+Stabilitätstest, die automatische Wiederverbindung und die
+dauerhafte Speicherung der Verbrauchszähler.
 
-Wenn die Konfigurationsprüfung erfolgreich ist:
+Andere Hardware- und Firmwarevarianten wurden bisher nicht
+unabhängig überprüft.
 
-```sh
-ha core restart
-```
+## Funktionen
 
-Alle vorhandenen Unique-IDs (26 bisherige Entitäten und 9 optionale Verbrauchszähler), Gerätezuordnungen und der Zählerspeicher bleiben unverändert. Der Filterstatus kommt als neue Entität hinzu. Bestehende Entity-IDs und die Recorder-Historie sollten daher erhalten bleiben. Eine neue Einrichtung ist nicht notwendig. Kein bestehender YAML-Code oder Dashboard wird verändert.
+- Vollständig lokale Bluetooth-Kommunikation
+- Kein BWT-Cloud-Konto erforderlich
+- Unterstützung aktiver ESPHome-Bluetooth-Proxys
+- Gefilterter, ungefilterter und gesamter Wasserverbrauch
+- Optionale Tages-, Monats- und Jahresverbrauchszähler
+- Filterkapazität und verbleibende Restlaufzeit
+- Berechneter Filterstatus
+- Überwachung des Akkus der Fernbedienung
+- Konfigurierbare Warnsensoren
+- Automatische Wiederverbindung
+- Dauerhafte Speicherung der Verbrauchszähler
+- Geräte- und Verbindungsdiagnose
+- Deutsche und englische Übersetzungen
 
-## Die bisherigen Verbrauchszähler behalten
+## Installation
 
-Bei einem Update von 0.4.0 bleibt die Einstellung der neun integrierten Verbrauchszähler einschließlich der gespeicherten Zählerstände erhalten. Nur bei einem direkten Update von 0.3.0 bleiben sie zunächst **ausgeschaltet**. Dein bisheriges `bwt_mixxo_verbrauch.yaml` oder vorhandene Verbrauchszähler-Helfer kannst du unverändert weiterverwenden.
+1. Öffne Einstellungen → Marketplace in Home Assistant.
+2. Suche nach **BWT Mixxo Local**.
+3. Installiere die Integration.
+4. Starte Home Assistant neu.
+5. Öffne Einstellungen → Geräte & Dienste → Integration hinzufügen.
+6. Suche nach BWT Mixxo Local und folge den Einrichtungsschritten.
 
-Wenn du die integrierten Zähler noch nicht aktiviert hast und ausprobieren möchtest, öffne Einstellungen → Geräte & Dienste → BWT Mixxo → Konfigurieren und aktiviere die integrierten Verbrauchszähler.
+Bis zur Aufnahme in den Marketplace-Katalog kann
+`serious1812/ha-bwt-mixxo` als benutzerdefiniertes
+Repository hinzugefügt werden.
+
+Bei Home Assistant 2026.10 und älter erfolgt die Installation
+über HACS anstelle des Marketplace.
+
+## Voraussetzungen
+
+- Home Assistant 2026.8.3 oder neuer
+- Lokaler Bluetooth-Adapter mit Unterstützung aktiver Verbindungen
+  oder aktiver ESPHome-Bluetooth-Proxy
+
+Nicht alle unterstützten Home-Assistant-Versionen wurden
+unabhängig einem Praxistest unterzogen.
+
+## Updates
+
+Aktualisierungen werden über den Home Assistant Marketplace
+oder HACS bereitgestellt.
+
+1. Erstelle eine Sicherung von Home Assistant.
+2. Installiere das verfügbare Update.
+3. Starte Home Assistant neu.
+
+Bestehende Konfigurationen, Entitäten und gespeicherte
+Verbrauchszähler bleiben bei normalen Updates erhalten.
+
+Die Integration darf vor einem Update nicht gelöscht werden.
+
+## Verfügbare Entitäten
+
+| Kategorie | Messwerte und Informationen |
+| --- | --- |
+| Wasserverbrauch | Gefilterter, ungefilterter und gesamter Wasserverbrauch sowie prozentualer Anteil des gefilterten Wassers am Gesamtverbrauch |
+| Optionale Periodenverbrauchszähler | Gefilterter, ungefilterter und gesamter Verbrauch für Tag, Monat und Jahr (9 Sensoren) |
+| Filter | Gesamtkapazität, Restkapazität in Litern und Prozent, prognostizierte Restlaufzeit, Ablaufdatum, Kalendertage bis zum Ablauf und berechneter Filterstatus |
+| Fernbedienung | Akkuladung, Akkuspannung und Firmwareversion |
+| Gerät und Verbindung | Ventil-Firmware, Hardwareversion, WLAN-Signalstärke, Bluetooth-Signalstärke, letzte erfolgreiche Characteristic-Abfrage und Produktcode |
+| Gerätestatus | Originale Gerätestatuscodes, aktive Zustände und Wasserstagnation |
+| Warnungen und Diagnose | Niedriger Akkustand, geringe Filterkapazität, bevorstehender oder überschrittener Filterablauf, Anzahl fehlgeschlagener Abfragen und betroffene Characteristic-IDs |
+
+Das Ventil verfügt über eine feste Stromversorgung.
+Die Akkuladung und Akkuspannung beziehen sich ausschließlich
+auf die wiederaufladbare Fernbedienung.
+
+Die Warnsensoren dienen der Information und verschicken
+nicht automatisch Benachrichtigungen.
+
+Die Bedeutung der herstellerspezifischen Gerätestatuscodes,
+einschließlich des Codes 2000, wurde noch nicht offiziell
+bestätigt.
+
+Die Integration darf nicht als Sicherheits- oder
+Leckageüberwachungssystem eingesetzt werden.
+
+## Einstellungen
+
+| Einstellung | Standard | Einstellbereich |
+| --- | ---: | --- |
+| Abfrageintervall | 60 Sekunden | 30–3600 Sekunden |
+| Akkuwarnung Fernbedienung | 20 % | 0–100 % |
+| Filterwarnung | 10 % | 0–100 % |
+| Filterablaufwarnung | 30 Tage | 0–365 Tage |
+| Integrierte Verbrauchszähler | Bei Neueinrichtung aktiviert, bei Updates bleibt die bisherige Einstellung erhalten | Ein/Aus |
+
+Die Warnsensoren verwenden einen Kleiner-oder-gleich-Vergleich
+mit dem eingestellten Schwellenwert.
+
+Die Filterablaufwarnung basiert auf dem lokalen Kalenderdatum
+und nicht auf der vom Gerät prognostizierten Restlaufzeit.
+
+Beim Ändern der Einstellungen wird die Integration neu geladen.
+
+Englische und deutsche Übersetzungen sind vorhanden.
+Die Anzeige kann über die Sprach- und Entitätseinstellungen
+von Home Assistant angepasst werden.
+
+## Berechneter Filterstatus
+
+Der berechnete Filterstatus ist unabhängig von den
+originalen BWT-Gerätestatuscodes.
+
+Er verwendet die zuletzt ausgelesenen Filterdaten der
+Bluetooth-Characteristic `0402`.
+
+Die Berechnung erfolgt unabhängig von den separat
+konfigurierbaren Warn-Binärsensoren.
+
+Die Warnschwellen orientieren sich an der
+[BWT Mixxo Bedienungsanleitung, Abschnitt 4.3](https://www.bwt.com/media/01/cf/6d/1727187824/Manual%20BWT%20MIXXO.pdf#page=8).
+
+| Zustand für Automationen | Bedeutung |
+| --- | --- |
+| `ok` | Alle drei Eingangswerte sind gültig. Das Restvolumen ist positiv, die Kapazität beträgt mindestens 10 % und die prognostizierte Restlaufzeit mindestens 14 Tage. |
+| `warning` | Die verbleibende Filterkapazität beträgt weniger als 10 % oder die prognostizierte Restlaufzeit weniger als 14 Tage. |
+| `replacement_required` | Das vom Gerät gemeldete Restvolumen beträgt exakt 0. Dieser Zustand besitzt die höchste Priorität. |
+| `unavailable` | Die Abfrage ist fehlgeschlagen oder es liegen keine ausreichend gültigen Filterdaten vor. Fehlende Werte werden niemals durch 0 ersetzt. |
+
+Eine auf 0 % gerundete Kapazitätsanzeige allein ist noch
+kein Beweis dafür, dass das verbleibende Restvolumen
+exakt 0 beträgt.
+
+Gleiches gilt für eine prognostizierte Restlaufzeit
+von 0 Tagen.
+
+Ein eindeutig vorliegender Warnwert oder ein exakt
+gemeldetes Nullvolumen wird auch dann berücksichtigt,
+wenn ein anderer Messwert fehlt.
+
+Aus fehlenden oder ungültigen Daten wird niemals
+ein OK-Zustand abgeleitet.
+
+Die angezeigten Namen und Zustandsbezeichnungen werden
+übersetzt. Die Zustandswerte für Automationen bleiben
+die oben genannten englischen Bezeichnungen.
+
+Der Filterstatus ist eine **berechnete Wartungsinformation**.
+
+Er ist keine direkte Wiedergabe der physischen LED-Anzeige,
+kein entschlüsselter Herstellerfehlercode und keine
+Beurteilung der Trinkwassersicherheit.
+
+Das tatsächliche LED-Verhalten bei einer vollständig
+erschöpften Filterkartusche wurde mit dieser Integration
+noch nicht überprüft.
+
+Die originalen Gerätestatuscodes `devState` und
+`activeStates` bleiben weiterhin verfügbar.
+
+Der Statuscode 2000 wurde während des normalen Betriebs
+und verschiedener manuell ausgelöster Betriebszustände
+beobachtet. Seine offizielle Bedeutung ist jedoch
+noch nicht bekannt.
+
+## Verbrauchserfassung und Speicherung
+
+Kanal 1 entspricht dem gefilterten Wasserverbrauch.
+Kanal 2 entspricht dem gesamten Wasserverbrauch.
+
+Der ungefilterte Wasserverbrauch wird aus der Differenz
+zwischen Kanal 2 und Kanal 1 berechnet.
+
+Die vom Gerät ausgelesenen Verbrauchswerte liegen
+in Millilitern vor.
+
+Die integrierten Periodenverbrauchszähler verwenden
+die Differenz zwischen vollständigen und gültigen
+Gesamtzählerständen.
+
+Die erste gültige Messung dient als Ausgangswert.
+Vergangene Verbrauchsmengen werden nicht geschätzt
+oder rückwirkend hinzugefügt.
+
+Alle Berechnungen erfolgen in ganzen Millilitern.
+
+Tages-, Monats- und Jahresgrenzen verwenden die in
+Home Assistant eingestellte Zeitzone.
+
+### Integrierte Verbrauchszähler
 
 | Verbrauchsart | Tag | Monat | Jahr |
 | --- | --- | --- | --- |
@@ -40,68 +215,169 @@ Wenn du die integrierten Zähler noch nicht aktiviert hast und ausprobieren möc
 | Ungefiltert | ✓ | ✓ | ✓ |
 | Gesamt | ✓ | ✓ | ✓ |
 
-Bei erstmaliger Aktivierung starten die Zähler mit der ersten gültigen Messung bei 0 L. Sie übernehmen keine vergangenen Tages-, Monats- oder Jahreswerte. Du kannst sie zum Vergleich parallel zu deinen alten Helfern betreiben. Erst danach die Entity-IDs im Dashboard auf die neuen Sensoren umstellen, falls gewünscht. Die alten Helfer nicht vorschnell löschen.
+Die neun Verbrauchszähler werden für jede eingerichtete
+Integration separat im Home-Assistant-Speicher gespeichert.
 
-## Anzeige und Einstellungen
+Die Speicherung erfolgt unabhängig von den Entity-IDs
+und der Aufbewahrungsdauer des Recorders.
 
-Die Litersensoren haben eine empfohlene Anzeigepräzision von **einer Nachkommastelle**; die Messgenauigkeit von 1 ml bleibt erhalten. Bei bereits individuell eingestellter Präzision, alten YAML-Verbrauchszählern oder eigenen Dashboard-Karten gegebenenfalls die Anzeige dort manuell auf eine Nachkommastelle ändern.
+Daten werden gespeichert, wenn sich die Ausgangswerte
+oder die Periodensummen ändern.
 
-| Option | Standard |
-| --- | --- |
-| Abfrageintervall | 60 s (30–3600 s) |
-| Akkuwarnung Fernbedienung | ≤ 20% |
-| Filterwarnung | ≤ 10% |
-| Filterablaufwarnung | ≤ 30 Tage |
-| Integrierte Verbrauchszähler | bei Update bisherige Einstellung, bei Neueinrichtung standardmäßig an |
+Eine wiederholte identische Abfrage erhöht die
+Verbrauchszähler nicht.
 
-Die Akkuladung und Akkuspannung beziehen sich auf die **Fernbedienung**, nicht auf das netzbetriebene Ventil. Die Statuscodes (z. B. 2000) werden weiterhin unverändert angezeigt. Keine Bedeutung ist erfunden; die offizielle Zuordnung ist noch offen.
+Fehlende Messwerte werden nicht als zusätzlicher
+Wasserverbrauch gewertet.
 
-Englische und deutsche Übersetzungen sind vorhanden. Bereits manuell vergebene Namen bleiben bestehen. Die Warnsensoren melden Zustände, verschicken aber nicht automatisch Benachrichtigungen.
+Die Verbrauchszähler sind erst wieder verfügbar,
+wenn eine gültige Wertepaarung vorliegt und die
+Speicherung erfolgreich war.
 
-## Berechneter Filterstatus (neu in 1.0.0)
+Nach einem Verbindungsausfall wird die positive
+Verbrauchsdifferenz dem Zeitraum zugeordnet,
+in dem sie erstmals wieder erfasst wird.
 
-Der neue Sensor verwendet die aktuell ausgelesenen Filterdaten der Characteristic `0402` – nicht die unbekannten Gerätestatuscodes. Die Warnbeispiele orientieren sich an der [BWT-Mixxo-Bedienungsanleitung, Abschnitt 4.3](https://www.bwt.com/media/01/cf/6d/1727187824/Manual%20BWT%20MIXXO.pdf#page=8).
+Bei einem Ausfall über eine Periodengrenze hinweg
+kann der Verbrauch nicht rückwirkend exakt aufgeteilt werden.
 
-| Zustand für Automationen | Anzeige | Kriterium |
-| --- | --- | --- |
-| `ok` | OK | Alle drei Werte gültig; Restvolumen positiv, mindestens 10 % und mindestens 14 Tage Prognose |
-| `warning` | Bald wechseln | Weniger als 10 % oder weniger als 14 Tage Restlaufzeit |
-| `replacement_required` | Filterwechsel erforderlich | Exakt gemeldetes Restvolumen ist null – hat Vorrang |
-| `unavailable` | Nicht verfügbar | Fehlende oder ungültige Daten bzw. Bluetooth-Ausfall |
+Wenn ein Gerätezähler rückläufig ist oder sich die
+Differenz des ungefilterten Verbrauchs verringert,
+bleiben die bereits erfassten Periodensummen erhalten.
 
-Eine auf 0 % gerundete Kapazitätsanzeige allein ist noch kein Beweis für null verbleibende Milliliter. Gleiches gilt für eine Prognose von 0 Tagen. Ein eindeutig vorliegender Warnwert bzw. exakt gemeldetes Nullvolumen wird auch dann angezeigt, wenn ein anderer Messwert fehlt. Ansonsten wird nie aus fehlenden Daten ein OK abgeleitet.
+Die nicht eindeutig zuordenbare Verbrauchsdifferenz
+wird übersprungen und der neue Messwert als
+Ausgangswert übernommen.
 
-Der Filterstatus ist eine **berechnete Wartungsinformation**, keine direkte Wiedergabe der LED, kein entschlüsselter BWT-Fehlercode und keine Trinkwasser-Sicherheitsbewertung. Die tatsächliche LED bei erschöpftem Filter wurde noch nicht mit dieser Integration geprüft. Die vorhandenen einstellbaren Warn-Binärsensoren bleiben unverändert; für den neuen Status gelten die festen oben genannten Schwellenwerte.
+Die Anzahl solcher Zählerunstetigkeiten kann über
+die Diagnose abgerufen werden.
 
-Der offizielle Statuscode 2000 und die aktiven Codes bleiben als separate Entitäten unverändert verfügbar.
+Bei vorübergehendem Deaktivieren und erneutem Aktivieren
+der Verbrauchszähler bleibt der gespeicherte Ausgangswert
+erhalten.
 
-## So funktionieren die integrierten Zähler
+Der zwischenzeitlich entstandene Verbrauch kann bei der
+nächsten gültigen Messung berücksichtigt werden.
 
-- Kanal 1: gefiltertes Wasser. Kanal 2: Gesamtwasser. Ungefiltert: Kanal 2 minus Kanal 1.
-- Alle Differenzen werden in ganzen Millilitern berechnet und unabhängig von den Entity-IDs gespeichert.
-- Nach Neustart werden Basiswert und Periodenzähler aus HA Storage geladen.
-- Wiederholte identische Abfragen werden nicht doppelt gezählt.
-- Tages-, Monats- und Jahresgrenzen verwenden die HA-Zeitzone.
-- Bei Ausfall über eine Periodengrenze hinweg ist die genaue Zuordnung nicht rekonstruierbar; die Differenz wird dem Zeitraum der nächsten erfolgreichen Abfrage zugerechnet.
-- Bei rückläufigen Zählern oder einem rückläufigen Unterschied wird konservativ eine neue Basis gesetzt, ohne fraglichen Verbrauch hinzuzurechnen. Bisherige Periodensummen bleiben erhalten.
-- Bei fehlerhafter/fehlender Messung werden die betroffenen neuen Zähler als nicht verfügbar angezeigt. Wird ein Zähler ganz deaktiviert und später erneut aktiviert, bleibt seine gespeicherte Basis bestehen; etwaiger Zwischenverbrauch wird bei der nächsten gültigen Abfrage erfasst.
-- Löschen der Integration entfernt auch ihren internen Zählerspeicher. Ein normales Update, Neustart oder Neuladen nicht.
-- Im Wasser-Dashboard nur Gesamtwasser ODER gefiltert plus ungefiltert verwenden. Nicht alle drei, sonst zählt man doppelt.
+Beim Löschen der Integration wird auch ihr interner
+Zählerspeicher entfernt.
 
-## Neueinrichtung
+Ein normales Update, Neustart oder Neuladen der
+Integration entfernt diesen Speicher nicht.
 
-HA Bluetooth und einen erreichbaren Adapter oder ESPHome-Proxy mit `bluetooth_proxy: { active: true }` einrichten. Die Dateien unter `custom_components/bwt_mixxo` kopieren. HA neu starten. BWT Mixxo unter Geräte & Dienste hinzufügen; automatische Erkennung oder echte BLE-MAC-Adresse verwenden (nicht die Wi-Fi-MAC). Bei Neueinrichtung können die Verbrauchszähler direkt aktiviert werden.
+Eine Änderung der Home-Assistant-Zeitzone kann zum
+Zurücksetzen der sichtbaren Periodenzähler führen.
 
-Zielversion HA 2026.8.3 oder neuer (konservativer Mindestwert; nicht jede HA-Version wurde separat im Praxistest bestätigt). Das Smartphone sollte nicht gleichzeitig per BLE verbunden sein, wenn es die Verbindung belegt.
+### Anzeigepräzision
 
-## Fehlerbehandlung und Rückkehr zur alten Version
+Die Litersensoren haben eine empfohlene Anzeigepräzision
+von einer Nachkommastelle.
 
-- Aktive BLE-Verbindung und Reichweite des Proxys prüfen.
-- Der Zeitstempel bezeichnet mindestens eine erfolgreiche Characteristic, nicht zwingend eine vollständige Abfrage.
-- Einzelne fehlende Werte werden nicht mit alten Daten ersetzt.
-- Die Diagnose enthält u. a. Firmware, rohe Statuscodes, fehlgeschlagene Characteristic-IDs und Zählerdiskontinuitäten, aber keine privaten Gerätekennungen, WLAN-Daten oder Verbrauchsmengen aus dieser Integration. Vor dem Teilen die gesamte heruntergeladene HA-Diagnose prüfen.
-- Bei Problemen HA-Sicherung oder gesicherten Integrationsordner wiederherstellen und HA neu starten. Nicht die Integration entfernen. Die bisherigen YAML-Zähler sind davon unberührt.
+Die zugrunde liegenden Verbrauchsdaten behalten ihre
+Auflösung von einem Milliliter.
 
-## HACS und Lizenz
+Die Anzeigepräzision kann über die Entitätseinstellungen
+von Home Assistant individuell angepasst werden.
 
+### Verwendung im Wasser-Dashboard
 
+Für das Home-Assistant-Wasser-Dashboard entweder
+
+- den gesamten Wasserverbrauch
+
+oder
+
+- den gefilterten und ungefilterten Wasserverbrauch
+
+verwenden.
+
+Nicht alle drei Sensoren gleichzeitig hinzufügen,
+da der Verbrauch sonst doppelt gezählt wird.
+
+Die Periodenverbrauchszähler zeigen den Verbrauch
+innerhalb bestimmter Zeiträume an.
+
+Überlappende Zeiträume oder mehrere Zähler, die
+denselben Verbrauch erfassen, dürfen nicht
+zusammengezählt werden.
+
+## Fehlerbehandlung
+
+Wenn keine neuen Messwerte angezeigt werden:
+
+- Überprüfe, ob der Bluetooth-Proxy das Gerät erkennt
+  und aktive Verbindungen unterstützt.
+- Prüfe die Bluetooth-Reichweite.
+- Trenne gegebenenfalls andere aktive Bluetooth-Verbindungen.
+- Warte auf den nächsten Abfragezyklus.
+- Überprüfe die Home-Assistant-Protokolle.
+
+Wenn einzelne Bluetooth-Characteristics nicht gelesen
+werden können, werden die betroffenen Entitäten
+als nicht verfügbar angezeigt.
+
+Erfolgreich ausgelesene Werte anderer Characteristics
+werden weiterhin aktualisiert.
+
+Der Zeitstempel der letzten erfolgreichen Abfrage
+bezeichnet mindestens eine erfolgreich gelesene
+Characteristic, nicht zwingend eine vollständige
+Abfrage sämtlicher Messwerte.
+
+Die originalen Gerätestatuscodes werden unverändert
+angezeigt, bis ihre Bedeutung vom Hersteller
+bestätigt wurde.
+
+## Diagnose und Datenschutz
+
+Für die Fehleranalyse kann die Integrationsdiagnose
+über Home Assistant heruntergeladen werden.
+
+Die Diagnose enthält unter anderem:
+
+- Firmwareinformationen
+- Originale Gerätestatuscodes
+- Informationen zu fehlgeschlagenen Bluetooth-Abfragen
+- Betroffene Characteristic-IDs
+- Unregelmäßigkeiten der Verbrauchszähler
+
+Die Integrationsdiagnose enthält keine:
+
+- WLAN-SSID
+- MAC-Adressen
+- IP-Adressen
+- Produktcodes
+- IoT-Gerätekennungen
+- Unverarbeiteten Bluetooth-Nutzdaten
+- Verbrauchsmengen
+
+Home Assistant kann zusätzliche allgemeine
+Systeminformationen in die Diagnosedatei aufnehmen.
+
+Vor dem öffentlichen Teilen einer Diagnosedatei sollte
+daher deren gesamter Inhalt auf persönliche
+Informationen überprüft werden.
+
+## Technische Referenzen
+
+- [Home Assistant Entitätsübersetzungen](https://developers.home-assistant.io/docs/core/integration-quality-scale/rules/entity-translations/)
+- [Sensorklassen und Anzeigepräzision](https://developers.home-assistant.io/docs/core/entity/sensor/)
+- [HACS Integrationsanforderungen](https://www.hacs.xyz/docs/publish/integration/)
+
+## Lizenz
+
+Dieses Projekt steht unter der [MIT-Lizenz](LICENSE).
+
+BWT Mixxo Local ist eine unabhängige und inoffizielle
+Community-Integration für Home Assistant.
+
+Es besteht keine Verbindung zum Hersteller BWT.
+
+Es werden keine BWT-Logos oder originalen Produktfotos
+weiterverbreitet.
+
+Das verwendete generische Wassertropfen-Symbol ist
+Community-Grafik.
+
+BWT und Mixxo sind Bezeichnungen ihrer jeweiligen
+Rechteinhaber.
