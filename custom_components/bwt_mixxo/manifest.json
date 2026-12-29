@@ -23,5 +23,5 @@
   "loggers": [
     "custom_components.bwt_mixxo"
   ],
-  "version": "1.0.1"
+  "version": "1.0.2"
 }
